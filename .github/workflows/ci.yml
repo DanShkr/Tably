@@ -67,7 +67,7 @@ jobs:
           VERSION="$(sed -n 's/^VERSION_NAME=//p' gradle.properties)"
           ./gradlew --no-daemon :app:assembleRelease
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk "dist/dose-${VERSION}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "dist/tably-${VERSION}.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: release-apk
@@ -85,8 +85,8 @@ jobs:
           path: dist
       - uses: softprops/action-gh-release@v2
         with:
-          name: Dose ${{ github.ref_name }}
+          name: Tably ${{ github.ref_name }}
           generate_release_notes: true
-          files: dist/dose-*.apk
+          files: dist/tably-*.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

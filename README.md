@@ -1,6 +1,6 @@
-# Dose
+# Tably
 
-Dose is a private, offline medication reminder for Android. It is built with Kotlin and Jetpack Compose, with Montserrat typography, Lucide icons, a red accent, and English/Russian localization.
+Tably is a private, offline medication reminder for Android. It is built with Kotlin and Jetpack Compose, with Montserrat typography, Lucide icons, a red accent, and English/Russian localization.
 
 ## Screenshots
 

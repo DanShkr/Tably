@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Reminder"
+rootProject.name = "Tably"
 include(":app")
