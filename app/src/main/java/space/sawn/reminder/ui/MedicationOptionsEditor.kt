@@ -25,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -38,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import java.io.File
@@ -90,6 +92,7 @@ fun MedicationOptionsEditor(options: MedicationOptions, onChange: (MedicationOpt
         }
 
         OptionSwitchRow(
+            icon = AppIcon.MEDICATION,
             title = stringResource(R.string.pill_counter),
             description = stringResource(R.string.pill_counter_description),
             checked = options.pillCount != null,
@@ -129,6 +132,7 @@ fun MedicationOptionsEditor(options: MedicationOptions, onChange: (MedicationOpt
                     },
                 )
                 OptionSwitchRow(
+                    icon = AppIcon.BELL,
                     title = stringResource(R.string.refill_reminder),
                     description = "",
                     checked = options.refillReminderDays != null,
@@ -168,6 +172,7 @@ fun MedicationOptionsEditor(options: MedicationOptions, onChange: (MedicationOpt
 
 @Composable
 private fun OptionSwitchRow(
+    icon: AppIcon,
     title: String,
     description: String,
     checked: Boolean,
@@ -175,6 +180,8 @@ private fun OptionSwitchRow(
 ) {
     Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = MaterialTheme.shapes.medium) {
         Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            LucideIcon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Spacer(Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(title, style = MaterialTheme.typography.titleMedium)
                 if (description.isNotEmpty()) {
@@ -182,10 +189,23 @@ private fun OptionSwitchRow(
                         description,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
-            Switch(checked = checked, onCheckedChange = onCheckedChange)
+            Spacer(Modifier.width(16.dp))
+            Switch(
+                checked = checked,
+                onCheckedChange = onCheckedChange,
+                colors = SwitchDefaults.colors(
+                    checkedThumbColor = MaterialTheme.colorScheme.primary,
+                    checkedTrackColor = MaterialTheme.colorScheme.primaryContainer,
+                    uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    uncheckedTrackColor = MaterialTheme.colorScheme.background,
+                    uncheckedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                ),
+            )
         }
     }
 }
