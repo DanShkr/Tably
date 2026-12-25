@@ -1,4 +1,4 @@
-Tably is a private, offline medication reminder designed to make daily routines simple and calm.
+Tably is a private, offline medication reminder and pill tracker designed to make daily routines simple and calm. Use it as a simple meds reminder for one medicine or many.
 
 Features:
 - Daily, every-N-days, weekday, and monthly schedules.
