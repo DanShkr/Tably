@@ -8,7 +8,7 @@
     <string name="reminders_off_description">Allow notifications so you don’t miss a dose.</string>
     <string name="enable">Enable</string>
     <string name="empty_title">A calmer way to remember</string>
-    <string name="empty_description">Add your medication and choose when you want a gentle reminder.</string>
+    <string name="empty_description">Add your medication and choose when you want a gentle reminder</string>
     <string name="add_medication">Add medication</string>
     <string name="dose_due">Dose due</string>
     <string name="next_dose">Next dose</string>
@@ -32,7 +32,7 @@
     <string name="dose_optional">Dose (optional)</string>
     <string name="dose_example">For example, 1 tablet</string>
     <string name="daily_reminders">Reminder times</string>
-    <string name="daily_reminders_description">Choose when the reminder should appear.</string>
+    <string name="daily_reminders_description">Choose when the reminder should appear</string>
     <string name="repeat_schedule">Repeats</string>
     <string name="frequency_daily">Daily</string>
     <string name="frequency_every_x_days">Every N days</string>
@@ -43,7 +43,7 @@
         <item quantity="other">Every %d days</item>
     </plurals>
     <string name="day_of_month">Day %d</string>
-    <string name="monthly_short_month">Shorter months use their last day.</string>
+    <string name="monthly_short_month">Shorter months use their last day</string>
     <string name="decrease">Decrease</string>
     <string name="increase">Increase</string>
     <string name="frequency_daily_description">Every day</string>
@@ -79,6 +79,10 @@
     <string name="add_a_time">Add a time</string>
     <string name="save_medication">Save medication</string>
     <string name="reminder_time">Reminder time</string>
+    <string name="edit_time">Edit time</string>
+    <string name="save">Save</string>
+    <string name="clock">Clock</string>
+    <string name="keyboard">Keyboard</string>
     <string name="add">Add</string>
     <string name="cancel">Cancel</string>
     <string name="delete_medication_confirmation">Delete medication?</string>
@@ -99,7 +103,7 @@
     <string name="tably_companion">Tably companion</string>
     <string name="tably_companion_description">Show a friendly face on quiet days</string>
     <string name="companion_greeting">Hi, I’m Tably!</string>
-    <string name="companion_empty_description">Add a medication and I’ll remind you when it’s time.</string>
+    <string name="companion_empty_description">Add a medication and I’ll remind you when it’s time</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>

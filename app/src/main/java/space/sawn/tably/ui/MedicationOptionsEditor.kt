@@ -66,7 +66,7 @@ fun MedicationOptionsEditor(options: MedicationOptions, onChange: (MedicationOpt
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             ) {
                 Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    LucideIcon(AppIcon.MEDICATION, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                    LucideIcon(AppIcon.CAMERA, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.width(16.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(stringResource(R.string.add_package_photo), style = MaterialTheme.typography.titleMedium)

@@ -14,6 +14,7 @@ import space.sawn.tably.R
 enum class AppIcon(@DrawableRes val drawable: Int) {
     CALENDAR(R.drawable.lucide_calendar),
     MEDICATION(R.drawable.lucide_pill),
+    CAMERA(R.drawable.lucide_camera),
     SETTINGS(R.drawable.lucide_settings),
     CHECK(R.drawable.lucide_check),
     PLUS(R.drawable.lucide_plus),

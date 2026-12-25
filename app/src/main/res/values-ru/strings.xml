@@ -34,7 +34,7 @@
     <string name="dose_optional">Дозировка (необязательно)</string>
     <string name="dose_example">Например, 1 таблетка</string>
     <string name="daily_reminders">Время напоминаний</string>
-    <string name="daily_reminders_description">Выберите, когда должно появляться напоминание.</string>
+    <string name="daily_reminders_description">Выберите, когда должно появляться напоминание</string>
     <string name="repeat_schedule">Повторение</string>
     <string name="frequency_daily">Ежедневно</string>
     <string name="frequency_every_x_days">Каждые N дней</string>
@@ -47,7 +47,7 @@
         <item quantity="other">Каждые %d дня</item>
     </plurals>
     <string name="day_of_month">%d-е число</string>
-    <string name="monthly_short_month">В более коротких месяцах используется последний день.</string>
+    <string name="monthly_short_month">В более коротких месяцах используется последний день</string>
     <string name="decrease">Уменьшить</string>
     <string name="increase">Увеличить</string>
     <string name="frequency_daily_description">Каждый день</string>
@@ -87,6 +87,10 @@
     <string name="add_a_time">Добавить время</string>
     <string name="save_medication">Сохранить</string>
     <string name="reminder_time">Время напоминания</string>
+    <string name="edit_time">Изменить время</string>
+    <string name="save">Сохранить</string>
+    <string name="clock">Циферблат</string>
+    <string name="keyboard">Клавиатура</string>
     <string name="add">Добавить</string>
     <string name="cancel">Отмена</string>
     <string name="delete_medication_confirmation">Удалить лекарство?</string>
@@ -107,7 +111,7 @@
     <string name="tably_companion">Компаньон Tably</string>
     <string name="tably_companion_description">Дружелюбное лицо в спокойные дни</string>
     <string name="companion_greeting">Привет, я Tably!</string>
-    <string name="companion_empty_description">Добавьте лекарство, и я напомню, когда его принимать.</string>
+    <string name="companion_empty_description">Добавьте лекарство, и я напомню, когда его принимать</string>
     <string name="theme_system">Системная</string>
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>

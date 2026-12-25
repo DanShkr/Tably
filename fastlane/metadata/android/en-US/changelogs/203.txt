@@ -1,0 +1,1 @@
+Reminder times now start empty. Add times with the clock or keyboard, and tap an existing time to edit it.

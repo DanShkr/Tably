@@ -42,9 +42,12 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.material3.TimeInput
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTimePickerState
@@ -85,7 +88,7 @@ fun MedicationEditorScreen(
 ) {
     var name by remember(existing?.id) { mutableStateOf(existing?.name.orEmpty()) }
     var dose by remember(existing?.id) { mutableStateOf(existing?.dose.orEmpty()) }
-    var times by remember(existing?.id) { mutableStateOf(existing?.reminderTimes ?: listOf(LocalTime.of(9, 0))) }
+    var times by remember(existing?.id) { mutableStateOf(existing?.reminderTimes ?: emptyList()) }
     var options by remember(existing?.id) {
         mutableStateOf(
             MedicationOptions(
@@ -110,6 +113,8 @@ fun MedicationEditorScreen(
         mutableStateOf(existing?.dayOfMonth?.takeIf { existing.id != 0L } ?: LocalDate.now().dayOfMonth)
     }
     var showTimePicker by remember { mutableStateOf(false) }
+    var editingTime by remember { mutableStateOf<LocalTime?>(null) }
+    var timeInputMode by remember { mutableStateOf(TimeInputMode.CLOCK) }
     var confirmDelete by remember { mutableStateOf(false) }
     val fieldColors = TextFieldDefaults.colors(
         focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -240,15 +245,21 @@ fun MedicationEditorScreen(
                     }
                 }
             }
-            Text(stringResource(R.string.daily_reminders), style = MaterialTheme.typography.titleLarge)
-            Text(
-                stringResource(R.string.daily_reminders_description),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(stringResource(R.string.daily_reminders), style = MaterialTheme.typography.titleLarge)
+                Text(
+                    stringResource(R.string.daily_reminders_description),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             times.sorted().forEach { time ->
                 val formattedTime = time.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
                 Card(
+                    onClick = {
+                        editingTime = time
+                        showTimePicker = true
+                    },
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 ) {
@@ -284,7 +295,10 @@ fun MedicationEditorScreen(
                 }
             }
             OutlinedButton(
-                onClick = { showTimePicker = true },
+                onClick = {
+                    editingTime = null
+                    showTimePicker = true
+                },
                 modifier = Modifier.fillMaxWidth().height(52.dp),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
             ) {
@@ -297,24 +311,61 @@ fun MedicationEditorScreen(
     }
 
     if (showTimePicker) {
+        val defaultTime = editingTime ?: LocalTime.now()
         val pickerState = rememberTimePickerState(
-            initialHour = 9,
-            initialMinute = 0,
+            initialHour = defaultTime.hour,
+            initialMinute = defaultTime.minute,
             is24Hour = DateFormat.is24HourFormat(LocalContext.current),
         )
         AlertDialog(
-            onDismissRequest = { showTimePicker = false },
-            title = { Text(stringResource(R.string.reminder_time)) },
-            text = { TimePicker(state = pickerState) },
+            onDismissRequest = {
+                showTimePicker = false
+                editingTime = null
+            },
+            title = { Text(stringResource(if (editingTime == null) R.string.reminder_time else R.string.edit_time)) },
+            text = {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    TabRow(
+                        selectedTabIndex = timeInputMode.ordinal,
+                        containerColor = Color.Transparent,
+                        contentColor = MaterialTheme.colorScheme.primary,
+                    ) {
+                        TimeInputMode.entries.forEach { mode ->
+                            Tab(
+                                selected = timeInputMode == mode,
+                                onClick = { timeInputMode = mode },
+                                text = {
+                                    Text(
+                                        stringResource(
+                                            if (mode == TimeInputMode.CLOCK) R.string.clock else R.string.keyboard,
+                                        ),
+                                    )
+                                },
+                            )
+                        }
+                    }
+                    when (timeInputMode) {
+                        TimeInputMode.CLOCK -> TimePicker(state = pickerState)
+                        TimeInputMode.KEYBOARD -> TimeInput(state = pickerState)
+                    }
+                }
+            },
             confirmButton = {
                 TextButton(onClick = {
-                    val time = LocalTime.of(pickerState.hour, pickerState.minute)
-                    if (time !in times) times = times + time
+                    val newTime = LocalTime.of(pickerState.hour, pickerState.minute)
+                    val updatedTimes = if (editingTime == null) times else times - editingTime!!
+                    times = if (newTime in updatedTimes) updatedTimes else updatedTimes + newTime
                     showTimePicker = false
-                }) { Text(stringResource(R.string.add)) }
+                    editingTime = null
+                }) {
+                    Text(stringResource(if (editingTime == null) R.string.add else R.string.save))
+                }
             },
             dismissButton = {
-                TextButton(onClick = { showTimePicker = false }) { Text(stringResource(R.string.cancel)) }
+                TextButton(onClick = {
+                    showTimePicker = false
+                    editingTime = null
+                }) { Text(stringResource(R.string.cancel)) }
             },
         )
     }
@@ -495,3 +546,5 @@ private fun WeekdaySelector(selected: Set<Int>, onChange: (Set<Int>) -> Unit) {
         }
     }
 }
+
+private enum class TimeInputMode { CLOCK, KEYBOARD }
