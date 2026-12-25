@@ -83,7 +83,9 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-Configure these repository secrets before tagging:
+To enable signed builds in GitHub Actions, set the Actions variable `SIGNING_ENABLED` to `true`. Without that variable, tag runs execute tests but skip release jobs, allowing a locally signed APK to be published manually instead.
+
+Configure these repository secrets before enabling CI releases:
 
 | Secret | Purpose |
 | --- | --- |
