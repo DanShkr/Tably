@@ -1,0 +1,1 @@
+Tably 0.2.0 uses the new space.sawn.tably application ID, adds English and Russian store metadata, and introduces an unsigned build type for F-Droid. Install it separately from the earlier space.sawn.reminder release.
