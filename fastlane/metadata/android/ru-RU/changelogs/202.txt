@@ -1,0 +1,1 @@
+Добавлена стандартная задача assembleFdroidRelease для сборки в среде F-Droid.

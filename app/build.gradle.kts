@@ -75,6 +75,10 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
 
+tasks.register("assembleFdroidRelease") {
+    dependsOn("assembleFdroid")
+}
+
 tasks.configureEach {
     if (name in setOf("assembleRelease", "bundleRelease", "packageRelease")) {
         doFirst {
