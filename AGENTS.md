@@ -48,6 +48,11 @@ Exercise the affected flow on an emulator or device when changing reminders, per
 - Use exact alarms only when permitted and retain the inexact `AlarmManager` fallback.
 - Keep notification and exact-alarm settings synchronized when returning to the app.
 
+## Licensing
+
+- Project code and original assets are licensed under Apache-2.0; keep the `LICENSE` file and copyright notices intact.
+- Third-party font and icon licenses live in `licenses/` and must remain with redistributed assets.
+
 ## Releases
 
 - Version lives in `gradle.properties` as `VERSION_NAME`.

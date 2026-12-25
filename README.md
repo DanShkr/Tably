@@ -110,3 +110,7 @@ screenshots/              # Emulator screenshots and animation recording
 ```
 
 Agent-specific conventions are documented in [AGENTS.md](AGENTS.md). Third-party font and icon licenses are included in [`licenses/`](licenses/).
+
+## License
+
+Tably is licensed under the [Apache License, Version 2.0](LICENSE). Third-party assets retain the licenses included in [`licenses/`](licenses/).
