@@ -1,0 +1,1 @@
+First Tably release: recurring reminders, package photos, optional pill stock and refill reminders, treatment end dates, English and Russian localization, light and dark themes, and the optional Tably companion.

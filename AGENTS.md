@@ -58,4 +58,5 @@ Exercise the affected flow on an emulator or device when changing reminders, per
 - Version lives in `gradle.properties` as `VERSION_NAME`.
 - GitHub Actions tests pull requests and `main`; version tags build signed APKs and publish GitHub Releases.
 - Never add a debug-signing fallback to release builds.
+- Use `./gradlew :app:assembleFdroid` for unsigned F-Droid builds; this build type must never require upload credentials.
 - Follow the screenshot and verification conventions in `README.md` when changing the interface.

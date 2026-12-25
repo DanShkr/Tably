@@ -1,0 +1,12 @@
+Tably is a private, offline medication reminder designed to make daily routines simple and calm.
+
+Features:
+- Daily, every-N-days, weekday, and monthly schedules.
+- Multiple reminder times, Taken/Skip states, and notification snooze.
+- Optional package photos from the camera or gallery.
+- Optional pill stock, pills-per-dose tracking, and refill reminders.
+- Optional treatment end dates, with Ongoing as the default.
+- English and Russian localization, light and dark themes, and an optional Tably companion.
+- Discreet notifications by default, with optional medication names.
+
+Tably stores medication details, dose history, and photos only on your device. It has no account, analytics, advertising, backend, cloud sync, or Android backup of medical data. No internet permission is required.

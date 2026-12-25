@@ -96,6 +96,14 @@ Configure these repository secrets before enabling CI releases:
 
 Release builds fail clearly when signing credentials are missing; debug keys are not used as a fallback.
 
+For an unsigned F-Droid build that F-Droid can sign with its own key:
+
+```bash
+./gradlew :app:assembleFdroid
+```
+
+The APK is written to `app/build/outputs/apk/fdroid/app-fdroid-unsigned.apk` and requires no signing secrets.
+
 ## Project structure
 
 ```text
@@ -106,6 +114,7 @@ app/src/main/java/space/sawn/reminder/
 └── MainActivity.kt
 app/src/test/             # Scheduling unit tests
 screenshots/              # Emulator screenshots and animation recording
+fastlane/                 # English and Russian store metadata
 .github/workflows/ci.yml  # Tests, APK builds, and GitHub Releases
 ```
 

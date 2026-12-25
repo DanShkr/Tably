@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "space.sawn.reminder"
+    namespace = "space.sawn.tably"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "space.sawn.reminder"
+        applicationId = "space.sawn.tably"
         minSdk = 26
         targetSdk = 35
         val appVersionName = providers.gradleProperty("VERSION_NAME").get()
@@ -40,6 +40,9 @@ android {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (hasReleaseKeystore) signingConfig = signingConfigs.getByName("release")
+        }
+        create("fdroid") {
+            initWith(getByName("release"))
         }
     }
 
