@@ -15,10 +15,7 @@ android {
         targetSdk = 35
         val appVersionName = providers.gradleProperty("VERSION_NAME").get()
         versionName = appVersionName
-        versionCode = appVersionName.split('.').map { it.toInt() }.let { parts ->
-            check(parts.size == 3) { "VERSION_NAME must be major.minor.patch" }
-            parts[0] * 10_000 + parts[1] * 100 + parts[2]
-        }
+        versionCode = providers.gradleProperty("VERSION_CODE").get().toInt()
     }
 
     val releaseKeystorePath = System.getenv("UPLOAD_KEYSTORE_PATH")

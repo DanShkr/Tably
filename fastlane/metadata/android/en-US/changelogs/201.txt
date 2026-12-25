@@ -1,0 +1,1 @@
+Adds explicit version metadata for F-Droid update checks and improves medication search terms.
