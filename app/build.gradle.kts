@@ -1,9 +1,18 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
     id("com.google.devtools.ksp")
 }
+
+val signingProperties = Properties().apply {
+    val file = rootProject.file(".release-signing/key.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
+fun signingValue(name: String): String? = System.getenv(name) ?: signingProperties.getProperty(name)
 
 android {
     namespace = "space.sawn.tably"
@@ -19,15 +28,16 @@ android {
     }
 
     val releaseKeystorePath = System.getenv("UPLOAD_KEYSTORE_PATH")
+        ?: rootProject.file(".release-signing/tably-upload.jks").absolutePath
     val hasReleaseKeystore = !releaseKeystorePath.isNullOrBlank() && file(releaseKeystorePath).exists()
 
     signingConfigs {
         if (hasReleaseKeystore) {
             create("release") {
                 storeFile = file(releaseKeystorePath!!)
-                storePassword = System.getenv("UPLOAD_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("UPLOAD_KEY_ALIAS")
-                keyPassword = System.getenv("UPLOAD_KEY_PASSWORD")
+                storePassword = signingValue("UPLOAD_KEYSTORE_PASSWORD")
+                keyAlias = signingValue("UPLOAD_KEY_ALIAS")
+                keyPassword = signingValue("UPLOAD_KEY_PASSWORD")
             }
         }
     }
@@ -83,6 +93,7 @@ tasks.configureEach {
     if (name in setOf("assembleRelease", "bundleRelease", "packageRelease")) {
         doFirst {
             val path = System.getenv("UPLOAD_KEYSTORE_PATH")
+                ?: rootProject.file(".release-signing/tably-upload.jks").absolutePath
             require(!path.isNullOrBlank() && file(path).exists()) {
                 "Release builds require UPLOAD_KEYSTORE_PATH pointing to an existing keystore file."
             }
@@ -90,7 +101,7 @@ tasks.configureEach {
                 "UPLOAD_KEYSTORE_PASSWORD",
                 "UPLOAD_KEY_ALIAS",
                 "UPLOAD_KEY_PASSWORD",
-            ).filter { System.getenv(it).isNullOrBlank() }
+            ).filter { signingValue(it).isNullOrBlank() }
             require(missing.isEmpty()) { "Missing release variables: ${missing.joinToString()}" }
         }
     }

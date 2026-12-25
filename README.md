@@ -94,7 +94,7 @@ Configure these repository secrets before enabling CI releases:
 | `UPLOAD_KEY_ALIAS` | Key alias |
 | `UPLOAD_KEY_PASSWORD` | Key password |
 
-Release builds fail clearly when signing credentials are missing; debug keys are not used as a fallback.
+Release builds fail clearly when signing credentials are missing; debug keys are not used as a fallback. For local signing, place the upload key at `.release-signing/tably-upload.jks` and credentials in `.release-signing/key.properties`. Environment variables take precedence when set.
 
 For an unsigned F-Droid build that F-Droid can sign with its own key:
 
