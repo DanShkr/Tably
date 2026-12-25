@@ -13,3 +13,5 @@ key.properties
 .android-sdk/
 .android-avd/
 screenshots/*.hprof
+Tably.zip
+.mascot-review/

@@ -85,28 +85,35 @@ fun TodayScreen(
         if (state.loaded && state.medications.isEmpty()) {
             item {
                 Column(
-                    modifier = Modifier.fillMaxWidth().padding(top = 64.dp),
+                    modifier = Modifier.fillMaxWidth().padding(top = if (state.showCompanion) 24.dp else 64.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Box(
-                        modifier = Modifier.size(88.dp).background(
-                            MaterialTheme.colorScheme.primaryContainer,
-                            CircleShape,
-                        ),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        LucideIcon(
-                            AppIcon.CHECK,
-                            contentDescription = null,
-                            modifier = Modifier.size(40.dp),
-                            tint = MaterialTheme.colorScheme.primary,
-                        )
+                    if (state.showCompanion) {
+                        TablyCompanion(resting = false, modifier = Modifier.size(160.dp))
+                    } else {
+                        Box(
+                            modifier = Modifier.size(88.dp).background(
+                                MaterialTheme.colorScheme.primaryContainer,
+                                CircleShape,
+                            ),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            LucideIcon(
+                                AppIcon.CHECK,
+                                contentDescription = null,
+                                modifier = Modifier.size(40.dp),
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        }
                     }
                     Spacer(Modifier.height(24.dp))
-                    Text(stringResource(R.string.empty_title), style = MaterialTheme.typography.headlineSmall)
+                    Text(
+                        stringResource(if (state.showCompanion) R.string.companion_greeting else R.string.empty_title),
+                        style = MaterialTheme.typography.headlineSmall,
+                    )
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        stringResource(R.string.empty_description),
+                        stringResource(if (state.showCompanion) R.string.companion_empty_description else R.string.empty_description),
                         modifier = Modifier.padding(horizontal = 24.dp),
                         textAlign = TextAlign.Center,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -123,7 +130,11 @@ fun TodayScreen(
             item {
                 Crossfade(targetState = nextDose, label = "dose_summary") { dose ->
                     if (dose == null) {
-                        AllDoneCard(state.doses.count { it.status == DoseStatus.TAKEN }, state.doses.size)
+                        AllDoneCard(
+                            taken = state.doses.count { it.status == DoseStatus.TAKEN },
+                            total = state.doses.size,
+                            showCompanion = state.showCompanion,
+                        )
                     } else {
                         NextDoseCard(dose, state, onMarkDose)
                     }
@@ -206,7 +217,7 @@ private fun NextDoseCard(
 }
 
 @Composable
-private fun AllDoneCard(taken: Int, total: Int) {
+private fun AllDoneCard(taken: Int, total: Int, showCompanion: Boolean) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
         shape = MaterialTheme.shapes.extraLarge,
@@ -215,16 +226,20 @@ private fun AllDoneCard(taken: Int, total: Int) {
             modifier = Modifier.fillMaxWidth().padding(28.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Box(
-                modifier = Modifier.size(64.dp).background(MaterialTheme.colorScheme.primary, CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                LucideIcon(
-                    AppIcon.CHECK,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimary,
-                    modifier = Modifier.size(32.dp),
-                )
+            if (showCompanion) {
+                TablyCompanion(resting = true, modifier = Modifier.size(120.dp))
+            } else {
+                Box(
+                    modifier = Modifier.size(64.dp).background(MaterialTheme.colorScheme.primary, CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    LucideIcon(
+                        AppIcon.CHECK,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(32.dp),
+                    )
+                }
             }
             Spacer(Modifier.height(16.dp))
             Text(stringResource(R.string.all_done), style = MaterialTheme.typography.headlineSmall)

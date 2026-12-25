@@ -96,6 +96,10 @@
     <string name="private_by_design">Private by design</string>
     <string name="private_description">Your medications and dose history stay on this device. No account, analytics, or cloud sync.</string>
     <string name="appearance">Appearance</string>
+    <string name="tably_companion">Tably companion</string>
+    <string name="tably_companion_description">Show a friendly face on quiet days</string>
+    <string name="companion_greeting">Hi, I’m Tably!</string>
+    <string name="companion_empty_description">Add a medication and I’ll remind you when it’s time.</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>

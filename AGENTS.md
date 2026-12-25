@@ -14,7 +14,8 @@ Exercise the affected flow on an emulator or device when changing reminders, per
 
 - Keep the app portrait-only. Do not add landscape layouts or enable resizeable/multi-window activity behavior.
 - Use the existing Montserrat font files and weights: regular 400, medium 500, semibold 600, bold 700.
-- Use local Lucide icons through `AppIcon` and `LucideIcon`. Do not mix them with Material Icons, emojis, or icon fonts.
+- Use local Lucide icons through `AppIcon` and `LucideIcon`. Do not mix them with Material Icons, emojis, or icon fonts. The Tably mascot is only the launcher artwork and opt-in companion illustration.
+- Keep the in-app Tably companion disabled by default. Use the waving artwork for the empty state and resting artwork for all-done; do not add gamification.
 - Keep controls simple and touch-friendly. Use gentle `AnimatedVisibility` transitions for conditional controls; avoid bouncy or gamified animation.
 - Put user-facing text in `values/strings.xml` and `values-ru/strings.xml`, keeping resource keys and plurals in sync. Follow the phone locale and 12/24-hour setting.
 - Keep treatment duration **Ongoing** by default. Do not introduce lifetime wording or pressure-based adherence features.

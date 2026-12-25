@@ -35,7 +35,9 @@ fun SettingsScreen(
     themePreference: ThemePreference,
     notificationsGranted: Boolean,
     exactAlarmsGranted: Boolean,
+    showCompanion: Boolean,
     onShowMedicationNames: (Boolean) -> Unit,
+    onShowCompanion: (Boolean) -> Unit,
     onThemePreference: (ThemePreference) -> Unit,
     onNotificationsChanged: (Boolean) -> Unit,
     onPreciseAlarmsChanged: (Boolean) -> Unit,
@@ -60,6 +62,14 @@ fun SettingsScreen(
                 description = themeLabel(themePreference),
                 onClick = { showThemeDialog = true },
                 action = { LucideIcon(AppIcon.CHEVRON_DOWN, contentDescription = null) },
+            )
+        }
+        item {
+            SettingRow(
+                icon = AppIcon.MEDICATION,
+                title = stringResource(R.string.tably_companion),
+                description = stringResource(R.string.tably_companion_description),
+                action = { Switch(checked = showCompanion, onCheckedChange = onShowCompanion) },
             )
         }
         item {

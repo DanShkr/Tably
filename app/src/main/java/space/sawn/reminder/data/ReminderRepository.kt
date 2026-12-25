@@ -16,6 +16,7 @@ class ReminderRepository(
     val medications: Flow<List<MedicationEntity>> = dao.observeMedications()
     val showMedicationNames: Flow<Boolean> = settings.showMedicationNames
     val themePreference: Flow<ThemePreference> = settings.themePreference
+    val showCompanion: Flow<Boolean> = settings.showCompanion
 
     fun observeDoseRecords(start: Long, end: Long): Flow<List<DoseRecordEntity>> =
         dao.observeDoseRecords(start, end)
@@ -121,6 +122,8 @@ class ReminderRepository(
     suspend fun setShowMedicationNames(show: Boolean) = settings.setShowMedicationNames(show)
 
     suspend fun setThemePreference(theme: ThemePreference) = settings.setThemePreference(theme)
+
+    suspend fun setShowCompanion(show: Boolean) = settings.setShowCompanion(show)
 
     suspend fun rescheduleAll() {
         dao.enabledMedications().forEach {

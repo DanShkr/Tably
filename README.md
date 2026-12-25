@@ -8,6 +8,10 @@ Tably is a private, offline medication reminder for Android. It is built with Ko
 | --- | --- | --- |
 | <img src="screenshots/editor-features.png" width="260" alt="Medication editor with optional photo, pill counter, duration, and repeat controls"> | <img src="screenshots/repeat-options.png" width="260" alt="Repeat options in a bottom sheet"> | <img src="screenshots/medications-en-dark.png" width="260" alt="Medication with package photo and remaining pills"> |
 
+| Optional companion: empty state | Optional companion: all done |
+| --- | --- |
+| <img src="screenshots/companion-empty.png" width="260" alt="Tably companion welcoming the user"> | <img src="screenshots/companion-done.png" width="260" alt="Resting Tably companion after a completed dose"> |
+
 [Watch the repeat-control animation](screenshots/repeat-animation.mp4)
 
 ## Features
@@ -19,6 +23,7 @@ Tably is a private, offline medication reminder for Android. It is built with Ko
 - Optional treatment end date. **Ongoing** is the default.
 - English and Russian selected from the phone locale, including localized dates and 12/24-hour time.
 - System, light, and dark themes. The app is intentionally portrait-only.
+- Tably mascot launcher icon, with an opt-in companion for the empty and all-done states.
 - Discreet notifications by default; medication names can be enabled separately.
 - Local-only data with no account, analytics, backend, cloud sync, or Android backup.
 

@@ -156,7 +156,9 @@ private fun ReminderApp(viewModel: ReminderViewModel) {
                             onThemePreference = viewModel::setThemePreference,
                             notificationsGranted = notificationsGranted,
                             exactAlarmsGranted = exactAlarmsGranted,
+                            showCompanion = state.showCompanion,
                             onShowMedicationNames = viewModel::setShowMedicationNames,
+                            onShowCompanion = viewModel::setShowCompanion,
                             onNotificationsChanged = { enabled ->
                                 if (enabled) requestNotifications() else openNotificationSettings()
                             },

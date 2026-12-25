@@ -32,6 +32,7 @@ data class ReminderUiState(
     val now: Instant = Instant.now(),
     val showMedicationNames: Boolean = false,
     val themePreference: ThemePreference = ThemePreference.SYSTEM,
+    val showCompanion: Boolean = false,
     val loaded: Boolean = false,
 )
 
@@ -51,13 +52,18 @@ class ReminderViewModel(private val repository: ReminderRepository) : ViewModel(
         repository.observeDoseRecords(start, end)
     }
 
+    private val displayPreferences = combine(
+        repository.showMedicationNames,
+        repository.themePreference,
+        repository.showCompanion,
+    ) { showNames, theme, showCompanion -> Triple(showNames, theme, showCompanion) }
+
     val uiState = combine(
         repository.medications,
         records,
         ticker,
-        repository.showMedicationNames,
-        repository.themePreference,
-    ) { medications, doseRecords, now, showNames, themePreference ->
+        displayPreferences,
+    ) { medications, doseRecords, now, (showNames, themePreference, showCompanion) ->
         val zone = ZoneId.systemDefault()
         ReminderUiState(
             medications = medications,
@@ -65,6 +71,7 @@ class ReminderViewModel(private val repository: ReminderRepository) : ViewModel(
             now = now,
             showMedicationNames = showNames,
             themePreference = themePreference,
+            showCompanion = showCompanion,
             loaded = true,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ReminderUiState())
@@ -100,6 +107,10 @@ class ReminderViewModel(private val repository: ReminderRepository) : ViewModel(
 
     fun setThemePreference(theme: ThemePreference) {
         viewModelScope.launch { repository.setThemePreference(theme) }
+    }
+
+    fun setShowCompanion(show: Boolean) {
+        viewModelScope.launch { repository.setShowCompanion(show) }
     }
 
     fun rescheduleAll() {

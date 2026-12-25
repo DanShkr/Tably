@@ -104,6 +104,10 @@
     <string name="private_by_design">Приватность по умолчанию</string>
     <string name="private_description">Лекарства и история приёмов хранятся только на этом устройстве. Без аккаунта, аналитики и облачной синхронизации.</string>
     <string name="appearance">Оформление</string>
+    <string name="tably_companion">Компаньон Tably</string>
+    <string name="tably_companion_description">Дружелюбное лицо в спокойные дни</string>
+    <string name="companion_greeting">Привет, я Tably!</string>
+    <string name="companion_empty_description">Добавьте лекарство, и я напомню, когда его принимать.</string>
     <string name="theme_system">Системная</string>
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
