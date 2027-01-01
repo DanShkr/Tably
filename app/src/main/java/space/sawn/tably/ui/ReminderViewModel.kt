@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import java.time.Instant
-import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -17,6 +16,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import space.sawn.tably.data.DoseRecordEntity
 import space.sawn.tably.data.DoseStatus
 import space.sawn.tably.data.MedicationEntity
 import space.sawn.tably.data.MedicationOptions
@@ -41,14 +41,15 @@ class ReminderViewModel(private val repository: ReminderRepository) : ViewModel(
     private val ticker = flow {
         while (true) {
             emit(Instant.now())
-            delay(30_000)
+            delay(60_000 - System.currentTimeMillis() % 60_000)
         }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, Instant.now())
 
-    private val today = ticker.map { LocalDate.now() }.distinctUntilChanged()
-    private val records = today.flatMapLatest { date ->
-        val start = date.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        val end = date.plusDays(1).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+    private val today = ticker.map { it.atZone(ZoneId.systemDefault()) }
+        .map { it.toLocalDate() to it.zone }.distinctUntilChanged()
+    private val records = today.flatMapLatest { (date, zone) ->
+        val start = date.atStartOfDay(zone).toInstant().toEpochMilli()
+        val end = date.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
         repository.observeDoseRecords(start, end)
     }
 
@@ -67,7 +68,7 @@ class ReminderViewModel(private val repository: ReminderRepository) : ViewModel(
         val zone = ZoneId.systemDefault()
         ReminderUiState(
             medications = medications,
-            doses = todayDoses(medications, doseRecords, LocalDate.now(), zone),
+            doses = todayDoses(medications, doseRecords, now.atZone(zone).toLocalDate(), zone),
             now = now,
             showMedicationNames = showNames,
             themePreference = themePreference,
@@ -99,6 +100,10 @@ class ReminderViewModel(private val repository: ReminderRepository) : ViewModel(
         viewModelScope.launch {
             repository.markDose(dose.medication.id, dose.scheduledFor.toInstant().toEpochMilli(), status)
         }
+    }
+
+    fun undoDose(record: DoseRecordEntity) {
+        viewModelScope.launch { repository.undoDose(record) }
     }
 
     fun setShowMedicationNames(show: Boolean) {

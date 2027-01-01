@@ -24,12 +24,11 @@ class ReminderReceiver : BroadcastReceiver() {
         val app = context.applicationContext as ReminderApplication
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
-                app.repository.medication(medicationId)?.let { medication ->
-                    app.scheduler.scheduleNext(medication)
+                app.repository.onReminder(medicationId, scheduledFor)?.let { medication ->
                     val notificationsGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
                         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
                         PackageManager.PERMISSION_GRANTED
-                    if (medication.enabled && notificationsGranted) {
+                    if (notificationsGranted) {
                         ReminderNotifications.show(
                             context = context,
                             medication = medication,

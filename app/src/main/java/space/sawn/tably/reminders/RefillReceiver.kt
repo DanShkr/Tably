@@ -13,6 +13,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import space.sawn.tably.ReminderApplication
+import space.sawn.tably.data.hasEnded
+import java.time.LocalDate
 
 class RefillReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -27,7 +29,7 @@ class RefillReceiver : BroadcastReceiver() {
                 val notificationsGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
                     ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
                     PackageManager.PERMISSION_GRANTED
-                if (medication.enabled && notificationsGranted) {
+                if (medication.enabled && !medication.hasEnded(LocalDate.now()) && notificationsGranted) {
                     ReminderNotifications.showRefill(
                         context = context,
                         medication = medication,

@@ -16,11 +16,11 @@
     <string name="skip_this_dose">Skip this dose</string>
     <string name="all_done">All done for today</string>
     <plurals name="doses_taken">
-        <item quantity="one">%1$d of %2$d dose marked as taken</item>
-        <item quantity="other">%1$d of %2$d doses marked as taken</item>
+        <item quantity="one">%1$d of %2$d taken</item>
+        <item quantity="other">%1$d of %2$d doses taken</item>
     </plurals>
-    <string name="todays_schedule">Today’s schedule</string>
-    <string name="skipped">Skipped</string>
+    <string name="todays_schedule">Later today</string>
+    <string name="skipped">Skipped today</string>
     <string name="mark_as_taken">Mark %1$s as taken</string>
     <string name="your_daily_schedule">Your medication schedule</string>
     <string name="empty_medications">Nothing here yet. Add your first medication to create a daily reminder.</string>
@@ -30,7 +30,7 @@
     <string name="name">Name</string>
     <string name="default_medication_name">Medication</string>
     <string name="dose_optional">Dose (optional)</string>
-    <string name="dose_example">For example, 1 tablet</string>
+    <string name="dose_example">For example, 5 ml</string>
     <string name="daily_reminders">Reminder times</string>
     <string name="daily_reminders_description">Choose when the reminder should appear</string>
     <string name="repeat_schedule">Repeats</string>
@@ -57,9 +57,23 @@
     <string name="choose_from_gallery">Choose from gallery</string>
     <string name="remove_photo">Remove photo</string>
     <string name="pill_counter">Pill counter</string>
-    <string name="pill_counter_description">Track your supply and plan a refill reminder</string>
+    <string name="pill_counter_description">Count pills as you take each dose</string>
     <string name="pills_remaining">Pills remaining</string>
-    <string name="pills_per_dose">Pills per dose</string>
+    <string name="taken_today">Taken today</string>
+    <string name="undo">Undo</string>
+    <string name="scheduled_time">Scheduled for %1$s</string>
+    <string name="nothing_scheduled">No doses scheduled today</string>
+    <string name="archive">Archive</string>
+    <string name="ended_on">Ended %1$s</string>
+    <string name="dose_label">Dose</string>
+    <string name="remaining">Remaining</string>
+    <string name="dose_of_medication">of %1$s</string>
+    <string name="dose_note">Note (optional)</string>
+    <string name="dose_pills">Dose · %1$s</string>
+    <plurals name="pills">
+        <item quantity="one">%d pill</item>
+        <item quantity="other">%d pills</item>
+    </plurals>
     <string name="refill_reminder">Refill reminder</string>
     <plurals name="refill_days_before">
         <item quantity="one">%d day before running out</item>

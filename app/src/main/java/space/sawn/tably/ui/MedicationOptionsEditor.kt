@@ -112,6 +112,18 @@ fun MedicationOptionsEditor(options: MedicationOptions, onChange: (MedicationOpt
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 NumberStepper(
+                    label = stringResource(
+                        R.string.dose_pills,
+                        pluralStringResource(R.plurals.pills, options.pillsPerDose, options.pillsPerDose),
+                    ),
+                    onDecrease = {
+                        if (options.pillsPerDose > 1) onChange(options.copy(pillsPerDose = options.pillsPerDose - 1))
+                    },
+                    onIncrease = {
+                        if (options.pillsPerDose < 10) onChange(options.copy(pillsPerDose = options.pillsPerDose + 1))
+                    },
+                )
+                NumberStepper(
                     label = pluralStringResource(R.plurals.pills_left, options.pillCount ?: 0, options.pillCount ?: 0),
                     onDecrease = {
                         val count = options.pillCount ?: 0
@@ -120,15 +132,6 @@ fun MedicationOptionsEditor(options: MedicationOptions, onChange: (MedicationOpt
                     onIncrease = {
                         val count = options.pillCount ?: 0
                         if (count < 999) onChange(options.copy(pillCount = count + 1))
-                    },
-                )
-                NumberStepper(
-                    label = "${stringResource(R.string.pills_per_dose)}: ${options.pillsPerDose}",
-                    onDecrease = {
-                        if (options.pillsPerDose > 1) onChange(options.copy(pillsPerDose = options.pillsPerDose - 1))
-                    },
-                    onIncrease = {
-                        if (options.pillsPerDose < 10) onChange(options.copy(pillsPerDose = options.pillsPerDose + 1))
                     },
                 )
                 OptionSwitchRow(
@@ -226,12 +229,10 @@ private fun DurationOption(options: MedicationOptions, onChange: (MedicationOpti
         Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             LucideIcon(AppIcon.CALENDAR, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.width(12.dp))
-            Text(
-                stringResource(R.string.treatment_duration),
-                modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.titleMedium,
-            )
-            Text(value, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.treatment_duration), style = MaterialTheme.typography.titleMedium)
+                Text(value, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            }
             Spacer(Modifier.width(8.dp))
             LucideIcon(AppIcon.CHEVRON_DOWN, contentDescription = null)
         }

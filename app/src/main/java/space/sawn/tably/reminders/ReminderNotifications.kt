@@ -10,6 +10,7 @@ import androidx.core.app.NotificationCompat
 import space.sawn.tably.MainActivity
 import space.sawn.tably.R
 import space.sawn.tably.data.MedicationEntity
+import space.sawn.tably.data.doseNote
 
 object ReminderNotifications {
     private const val CHANNEL_ID = "medication_reminders"
@@ -33,7 +34,12 @@ object ReminderNotifications {
             Intent(context, MainActivity::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        val details = listOf(medication.name, medication.dose).filter { it.isNotBlank() }.joinToString(" · ")
+        val pills = medication.pillsPerDose
+        val details = if (medication.pillCount != null) {
+            listOf(medication.name, context.resources.getQuantityString(R.plurals.pills, pills, pills), medication.dose.doseNote(pills))
+        } else {
+            listOf(medication.name, medication.dose)
+        }.filter { it.isNotBlank() }.joinToString(" · ")
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.notification_title))

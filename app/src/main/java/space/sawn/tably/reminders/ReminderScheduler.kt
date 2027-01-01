@@ -14,20 +14,20 @@ import java.time.ZonedDateTime
 class ReminderScheduler(private val context: Context) {
     private val alarmManager = context.getSystemService(AlarmManager::class.java)
 
-    fun scheduleNext(medication: MedicationEntity, after: ZonedDateTime = ZonedDateTime.now()) {
+    fun scheduleNext(medication: MedicationEntity, after: ZonedDateTime, completed: Set<Long>) {
         pendingIntent(medication.id, 0, false).cancel()
         if (!medication.enabled || medication.reminderTimes.isEmpty()) return
-        val next = runCatching { nextOccurrence(medication, after) }.getOrNull() ?: return
+        val next = runCatching { nextOccurrence(medication, after, completed) }.getOrNull() ?: return
         schedule(
             triggerAt = next.toInstant().toEpochMilli(),
             pendingIntent = pendingIntent(medication.id, next.toInstant().toEpochMilli(), false),
         )
     }
 
-    fun scheduleRefill(medication: MedicationEntity, after: ZonedDateTime = ZonedDateTime.now()) {
+    fun scheduleRefill(medication: MedicationEntity, after: ZonedDateTime, completed: Set<Long>) {
         refillPendingIntent(medication.id).cancel()
         if (!medication.enabled) return
-        val next = refillReminderAt(medication, after) ?: return
+        val next = refillReminderAt(medication, after, completed) ?: return
         schedule(next.toInstant().toEpochMilli(), refillPendingIntent(medication.id))
     }
 
@@ -37,6 +37,10 @@ class ReminderScheduler(private val context: Context) {
             triggerAt = triggerAt,
             pendingIntent = pendingIntent(medicationId, scheduledFor, true),
         )
+    }
+
+    fun dismiss(medicationId: Long, scheduledFor: Long) {
+        ReminderNotifications.cancel(context, medicationId, scheduledFor)
     }
 
     fun cancel(medicationId: Long) {

@@ -4,9 +4,11 @@ Tably is a private, offline medication reminder for Android. It is built with Ko
 
 ## Screenshots
 
-| Medication editor | Repeat options | Medication list |
+| Today | Medications and archive | Medication editor |
 | --- | --- | --- |
-| <img src="screenshots/editor-features.png" width="260" alt="Medication editor with optional photo, pill counter, duration, and repeat controls"> | <img src="screenshots/repeat-options.png" width="260" alt="Repeat options in a bottom sheet"> | <img src="screenshots/medications-en-dark.png" width="260" alt="Medication with package photo and remaining pills"> |
+| <img src="screenshots/today-en.png" width="260" alt="Next dose, remaining pills and Undo in Taken today"> | <img src="screenshots/medications-en-dark.png" width="260" alt="Dose and remaining pills above an archived treatment"> | <img src="screenshots/editor-features.png" width="260" alt="Pill counter with one dose amount and optional refill reminder"> |
+
+[View repeat options](screenshots/repeat-options.png)
 
 | Optional companion: empty state | Optional companion: all done |
 | --- | --- |
@@ -19,8 +21,9 @@ Tably is a private, offline medication reminder for Android. It is built with Ko
 - Daily, every-N-days, selected-weekday, and monthly schedules.
 - Multiple reminder times, Taken/Skip states, and 10-minute notification snooze.
 - Optional package photos from the camera or gallery, stored inside the app.
-- Optional pill stock, pills-per-dose tracking, and refill reminders before the estimated run-out date.
-- Optional treatment end date. **Ongoing** is the default.
+- Today shows when each dose was marked taken or skipped. Tap **Undo** to remove a mark, including one made from a notification.
+- With the pill counter on, set the dose once. Tably uses that amount for stock and refill reminders. Undo restores the pills deducted for that dose.
+- **Ongoing** is the default. Treatments stay active through the end date, then appear in **Archive** below the medication list. Tap an archived medication to extend its duration or choose **Ongoing**.
 - English and Russian selected from the phone locale, including localized dates and 12/24-hour time.
 - System, light, and dark themes. The app is intentionally portrait-only.
 - Tably mascot launcher icon, with an opt-in companion for the empty and all-done states.
@@ -53,7 +56,7 @@ $ANDROID_HOME/emulator/emulator -avd DosePixel6
 ./gradlew :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
 ```
 
-The tests cover daily scheduling, alternate-day anchors, selected weekdays, short months, treatment end dates, and refill timing. Emulator acceptance also covers English/Russian, manual theme changes, discreet notifications, gallery import, and stock decrement from a Taken notification action.
+The tests cover daily scheduling, alternate-day anchors, selected weekdays, short months, treatment end dates, early doses, Undo, and refill timing. Emulator acceptance also covers English/Russian, manual theme changes, discreet notifications, gallery import, and stock decrement from a Taken notification action.
 
 ## Implementation
 

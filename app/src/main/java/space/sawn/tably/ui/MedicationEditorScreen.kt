@@ -60,6 +60,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -68,8 +69,6 @@ import androidx.compose.ui.unit.dp
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalTime
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 import java.time.format.TextStyle
 import java.util.Locale
 import space.sawn.tably.R
@@ -77,6 +76,8 @@ import space.sawn.tably.data.MedicationEntity
 import space.sawn.tably.data.MedicationOptions
 import space.sawn.tably.data.ScheduleConfig
 import space.sawn.tably.data.ScheduleFrequency
+import space.sawn.tably.data.doseNote
+import space.sawn.tably.data.explicitPillCount
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -88,6 +89,9 @@ fun MedicationEditorScreen(
 ) {
     var name by remember(existing?.id) { mutableStateOf(existing?.name.orEmpty()) }
     var dose by remember(existing?.id) { mutableStateOf(existing?.dose.orEmpty()) }
+    var showNote by remember(existing?.id) {
+        mutableStateOf(existing != null && existing.dose.doseNote(existing.pillsPerDose).isNotBlank())
+    }
     var times by remember(existing?.id) { mutableStateOf(existing?.reminderTimes ?: emptyList()) }
     var options by remember(existing?.id) {
         mutableStateOf(
@@ -130,7 +134,11 @@ fun MedicationEditorScreen(
                 title = {
                     Text(
                         stringResource(if (existing == null) R.string.add_medication else R.string.edit_medication),
-                        style = MaterialTheme.typography.titleLarge,
+                        style = if (LocalConfiguration.current.screenWidthDp < 350) {
+                            MaterialTheme.typography.titleMedium
+                        } else {
+                            MaterialTheme.typography.titleLarge
+                        },
                     )
                 },
                 navigationIcon = {
@@ -156,7 +164,7 @@ fun MedicationEditorScreen(
                     onClick = {
                         onSave(
                             name,
-                            dose,
+                            if (options.pillCount != null && !showNote) "" else dose,
                             times,
                             ScheduleConfig(frequency, intervalDays, weekdays, dayOfMonth),
                             options,
@@ -187,17 +195,28 @@ fun MedicationEditorScreen(
                 shape = MaterialTheme.shapes.medium,
                 colors = fieldColors,
             )
-            TextField(
-                value = dose,
-                onValueChange = { dose = it },
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text(stringResource(R.string.dose_optional)) },
-                placeholder = { Text(stringResource(R.string.dose_example)) },
-                singleLine = true,
-                shape = MaterialTheme.shapes.medium,
-                colors = fieldColors,
-            )
-            MedicationOptionsEditor(options = options, onChange = { options = it })
+            val tracking = options.pillCount != null
+            AnimatedVisibility(visible = !tracking || showNote) {
+                TextField(
+                    value = dose,
+                    onValueChange = { dose = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text(stringResource(if (tracking) R.string.dose_note else R.string.dose_optional)) },
+                    placeholder = { if (!tracking) Text(stringResource(R.string.dose_example)) },
+                    singleLine = true,
+                    shape = MaterialTheme.shapes.medium,
+                    colors = fieldColors,
+                )
+            }
+            MedicationOptionsEditor(options = options, onChange = {
+                options = if (!tracking && it.pillCount != null) {
+                    val amount = dose.explicitPillCount()
+                    showNote = amount == null && dose.isNotBlank()
+                    it.copy(pillsPerDose = amount ?: it.pillsPerDose)
+                } else {
+                    it
+                }
+            })
             FrequencyDropdown(selected = frequency, onSelected = { frequency = it })
             AnimatedVisibility(
                 visible = frequency != ScheduleFrequency.DAILY,
@@ -254,7 +273,7 @@ fun MedicationEditorScreen(
                 )
             }
             times.sorted().forEach { time ->
-                val formattedTime = time.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
+                val formattedTime = time.format(reminderTimeFormatter())
                 Card(
                     onClick = {
                         editingTime = time

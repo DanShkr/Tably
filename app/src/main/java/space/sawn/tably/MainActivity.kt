@@ -142,10 +142,11 @@ private fun ReminderApp(viewModel: ReminderViewModel) {
                             notificationsGranted = notificationsGranted,
                             onAdd = { editingId = 0L },
                             onMarkDose = viewModel::markDose,
+                            onUndo = viewModel::undoDose,
                             onEnableNotifications = requestNotifications,
                         )
                         "medications" -> MedicationsScreen(
-                            medications = state.medications,
+                            state = state,
                             onAdd = { editingId = 0L },
                             onEdit = { editingId = it },
                             onEnabled = viewModel::setEnabled,

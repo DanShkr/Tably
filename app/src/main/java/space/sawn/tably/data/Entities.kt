@@ -45,6 +45,13 @@ data class MedicationEntity(
     val createdAt: Long = System.currentTimeMillis(),
 )
 
+// Recognize only a whole pill count. Strengths and instructions must stay intact.
+private val pillAmount = Regex("""(10|[1-9])\s+(pills?|tablets?|таблетка|таблетки|таблеток)""", RegexOption.IGNORE_CASE)
+
+fun String.explicitPillCount(): Int? = pillAmount.matchEntire(trim())?.groupValues?.get(1)?.toInt()
+
+fun String.doseNote(pillsPerDose: Int): String = if (explicitPillCount() == pillsPerDose) "" else this
+
 enum class DoseStatus { TAKEN, SKIPPED }
 
 @Entity(
@@ -65,6 +72,8 @@ data class DoseRecordEntity(
     val scheduledFor: Long,
     val status: DoseStatus,
     val completedAt: Long = System.currentTimeMillis(),
+    // Null only for records created before stock changes were recorded.
+    val pillsDeducted: Int? = null,
 )
 
 class Converters {

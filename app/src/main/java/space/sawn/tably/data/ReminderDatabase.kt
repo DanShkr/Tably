@@ -8,7 +8,7 @@ import androidx.room.TypeConverters
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-@Database(entities = [MedicationEntity::class, DoseRecordEntity::class], version = 3)
+@Database(entities = [MedicationEntity::class, DoseRecordEntity::class], version = 4)
 @TypeConverters(Converters::class)
 abstract class ReminderDatabase : RoomDatabase() {
     abstract fun reminderDao(): ReminderDao
@@ -34,10 +34,16 @@ abstract class ReminderDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("ALTER TABLE dose_records ADD COLUMN pillsDeducted INTEGER")
+            }
+        }
+
         fun create(context: Context): ReminderDatabase = Room.databaseBuilder(
             context,
             ReminderDatabase::class.java,
             "reminder.db",
-        ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build()
+        ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).build()
     }
 }

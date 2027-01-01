@@ -16,13 +16,13 @@
     <string name="skip_this_dose">Пропустить этот приём</string>
     <string name="all_done">На сегодня всё</string>
     <plurals name="doses_taken">
-        <item quantity="one">Отмечено: %1$d из %2$d приёма</item>
-        <item quantity="few">Отмечено: %1$d из %2$d приёмов</item>
-        <item quantity="many">Отмечено: %1$d из %2$d приёмов</item>
-        <item quantity="other">Отмечено: %1$d из %2$d приёмов</item>
+        <item quantity="one">Принято %1$d из %2$d</item>
+        <item quantity="few">Принято %1$d из %2$d приёмов</item>
+        <item quantity="many">Принято %1$d из %2$d приёмов</item>
+        <item quantity="other">Принято %1$d из %2$d приёмов</item>
     </plurals>
-    <string name="todays_schedule">Расписание на сегодня</string>
-    <string name="skipped">Пропущено</string>
+    <string name="todays_schedule">Ещё сегодня</string>
+    <string name="skipped">Пропущено сегодня</string>
     <string name="mark_as_taken">Отметить «%1$s» как принятое</string>
     <string name="your_daily_schedule">Ваше расписание приёмов</string>
     <string name="empty_medications">Здесь пока пусто. Добавьте лекарство, чтобы создать ежедневное напоминание.</string>
@@ -32,10 +32,10 @@
     <string name="name">Название</string>
     <string name="default_medication_name">Лекарство</string>
     <string name="dose_optional">Дозировка (необязательно)</string>
-    <string name="dose_example">Например, 1 таблетка</string>
+    <string name="dose_example">Например, 5 мл</string>
     <string name="daily_reminders">Время напоминаний</string>
     <string name="daily_reminders_description">Выберите, когда должно появляться напоминание</string>
-    <string name="repeat_schedule">Повторение</string>
+    <string name="repeat_schedule">Повтор</string>
     <string name="frequency_daily">Ежедневно</string>
     <string name="frequency_every_x_days">Каждые N дней</string>
     <string name="frequency_weekly">Еженедельно</string>
@@ -61,9 +61,25 @@
     <string name="choose_from_gallery">Выбрать из галереи</string>
     <string name="remove_photo">Удалить фото</string>
     <string name="pill_counter">Счётчик таблеток</string>
-    <string name="pill_counter_description">Следите за запасом и напоминаниями о покупке</string>
+    <string name="pill_counter_description">Списывать таблетки при каждом приёме</string>
     <string name="pills_remaining">Осталось таблеток</string>
-    <string name="pills_per_dose">Таблеток за приём</string>
+    <string name="taken_today">Принято сегодня</string>
+    <string name="undo">Отменить</string>
+    <string name="scheduled_time">По плану в %1$s</string>
+    <string name="nothing_scheduled">На сегодня приёмов нет</string>
+    <string name="archive">Архив</string>
+    <string name="ended_on">Курс завершён %1$s</string>
+    <string name="dose_label">Доза</string>
+    <string name="remaining">В запасе</string>
+    <string name="dose_of_medication">%1$s</string>
+    <string name="dose_note">Примечание (необязательно)</string>
+    <string name="dose_pills">Доза · %1$s</string>
+    <plurals name="pills">
+        <item quantity="one">%d таблетка</item>
+        <item quantity="few">%d таблетки</item>
+        <item quantity="many">%d таблеток</item>
+        <item quantity="other">%d таблетки</item>
+    </plurals>
     <string name="refill_reminder">Напомнить о пополнении</string>
     <plurals name="refill_days_before">
         <item quantity="one">За %d день до окончания</item>
@@ -77,7 +93,7 @@
         <item quantity="many">Осталось %d таблеток</item>
         <item quantity="other">Осталось %d таблетки</item>
     </plurals>
-    <string name="treatment_duration">Длительность приёма</string>
+    <string name="treatment_duration">Срок приёма</string>
     <string name="ongoing">Без даты окончания</string>
     <string name="set_end_date">Указать дату окончания</string>
     <string name="clear_end_date">Убрать дату окончания</string>

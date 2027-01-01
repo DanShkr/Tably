@@ -1,11 +1,11 @@
 package space.sawn.tably.data
 
 import java.io.File
-import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneId
 import java.time.ZonedDateTime
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import space.sawn.tably.reminders.ReminderScheduler
 
 class ReminderRepository(
@@ -68,21 +68,13 @@ class ReminderRepository(
             File(existing.photoPath).delete()
         }
         scheduler.cancel(savedId)
-        dao.medication(savedId)?.let {
-            scheduler.scheduleNext(it)
-            scheduler.scheduleRefill(it)
-        }
+        reschedule(savedId)
     }
 
     suspend fun setEnabled(medication: MedicationEntity, enabled: Boolean) {
-        val updated = medication.copy(enabled = enabled)
-        dao.update(updated)
-        if (enabled) {
-            scheduler.scheduleNext(updated)
-            scheduler.scheduleRefill(updated)
-        } else {
-            scheduler.cancel(updated.id)
-        }
+        dao.setEnabled(medication.id, enabled)
+        if (!enabled) scheduler.cancel(medication.id)
+        reschedule(medication.id)
     }
 
     suspend fun delete(medication: MedicationEntity) {
@@ -92,31 +84,32 @@ class ReminderRepository(
     }
 
     suspend fun markDose(medicationId: Long, scheduledFor: Long, status: DoseStatus) {
-        val previousRecord = dao.doseRecord(medicationId, scheduledFor)
-        dao.saveDoseRecord(
-            DoseRecordEntity(
-                medicationId = medicationId,
-                scheduledFor = scheduledFor,
-                status = status,
-            ),
-        )
-        scheduler.cancel(medicationId)
-        dao.medication(medicationId)?.let { medication ->
-            val shouldDecrement = status == DoseStatus.TAKEN && previousRecord?.status != DoseStatus.TAKEN
-            val updated = if (shouldDecrement && medication.pillCount != null) {
-                medication.copy(pillCount = (medication.pillCount - medication.pillsPerDose).coerceAtLeast(0))
-            } else {
-                medication
-            }
-            if (updated != medication) dao.update(updated)
-            val now = System.currentTimeMillis()
-            val after = ZonedDateTime.ofInstant(
-                Instant.ofEpochMilli(maxOf(now, scheduledFor)),
-                ZoneId.systemDefault(),
-            )
-            scheduler.scheduleNext(updated, after)
-            scheduler.scheduleRefill(updated)
-        }
+        dao.markDose(medicationId, scheduledFor, status)
+        scheduler.dismiss(medicationId, scheduledFor)
+        reschedule(medicationId)
+    }
+
+    suspend fun undoDose(record: DoseRecordEntity) {
+        dao.undoDose(record)
+        reschedule(record.medicationId)
+    }
+
+    // Alarm replacement must finish in order when UI and notification actions overlap.
+    private val scheduling = Mutex()
+
+    private suspend fun reschedule(id: Long, includeRefill: Boolean = true): MedicationEntity? = scheduling.withLock {
+        val medication = dao.medication(id) ?: return@withLock null
+        val now = ZonedDateTime.now()
+        val completed = dao.futureRecords(id, now.toInstant().toEpochMilli()).toSet()
+        scheduler.scheduleNext(medication, now, completed)
+        if (includeRefill) scheduler.scheduleRefill(medication, now, completed)
+        medication
+    }
+
+    suspend fun onReminder(id: Long, scheduledFor: Long): MedicationEntity? {
+        val medication = reschedule(id, includeRefill = false) ?: return null
+        if (!medication.enabled || medication.hasEnded(LocalDate.now())) return null
+        return medication.takeIf { dao.doseRecord(id, scheduledFor) == null }
     }
 
     suspend fun setShowMedicationNames(show: Boolean) = settings.setShowMedicationNames(show)
@@ -126,9 +119,6 @@ class ReminderRepository(
     suspend fun setShowCompanion(show: Boolean) = settings.setShowCompanion(show)
 
     suspend fun rescheduleAll() {
-        dao.enabledMedications().forEach {
-            scheduler.scheduleNext(it)
-            scheduler.scheduleRefill(it)
-        }
+        dao.enabledMedications().forEach { reschedule(it.id) }
     }
 }
