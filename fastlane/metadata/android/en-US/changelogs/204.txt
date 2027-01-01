@@ -1,0 +1,1 @@
+See what you’ve taken today and undo a mistaken Taken or Skip. Undo restores the pills deducted for that dose. Set the pill dose once and see the remaining supply on Today. Finished treatments move to Archive in Medications.
